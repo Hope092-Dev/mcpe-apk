@@ -15,7 +15,7 @@ abstract class ChatRewriteBase(name: String) : Module(name, ModuleCategory.Misc)
         if (!isEnabled) return
         val packet = interceptablePacket.packet as? TextPacket ?: return
         if (packet.type != TextPacket.Type.CHAT) return
-        val msg = packet.message ?: return
+        val msg = packet.message?.toString() ?: return
         if (msg.isBlank() || msg.startsWith("/") || msg.startsWith(".") || msg.startsWith("!")) return
         val out = rewrite(msg)
         if (out == msg) return
